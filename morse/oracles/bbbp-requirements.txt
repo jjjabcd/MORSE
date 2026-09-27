@@ -1,0 +1,30 @@
+# Isolated BBBP oracle environment (ADMET-AI).
+#
+# The BBBP benchmark scores blood-brain-barrier penetration with ADMET-AI, whose stack
+# (python 3.11 + a modern torch / rdkit / chemprop) CONFLICTS with the main coma-gpt env
+# (drug_design: python 3.10, torch 2.5, rdkit 2023). So the oracle runs in its OWN env,
+# driven over a pipe by coma_gpt/reference/bbbp.py + services/bbbp_oracle/serve_bbbp.py.
+#
+# Recommended setup:  bash scripts/setup_bbbp_env.sh
+# Manual setup:
+#   conda create -n admet_ai python=3.11 -y
+#   conda run -n admet_ai pip install -r services/bbbp_oracle/requirements.txt
+#   export ADMET_AI_PYTHON="$(conda run -n admet_ai which python)"   # point coma-gpt at it
+#
+# ADMET-AI (COMA fork). Its setup.py pulls chemprop / torch / lightning / rdkit as deps.
+admet-ai @ git+https://github.com/mathcom/admet_ai.git
+
+# --- Verified transitive versions (admet_ai env, python 3.11.15) ---
+# If a fresh dependency resolve ever breaks, uncomment to pin the known-good stack:
+# torch==2.13.0
+# chemprop==2.3.0
+# rdkit==2026.3.4
+# scikit-learn==1.9.0
+# scipy==1.17.1
+# numpy==2.4.6
+# pandas==3.0.5
+# lightning==2.6.5
+# pytorch-lightning==2.6.5
+# torchmetrics==1.9.0
+# descriptastorus==2.8.0
+# typed-argument-parser==1.12.0

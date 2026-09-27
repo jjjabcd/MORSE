@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+
+# Third-party LLM weights are fetched from Hugging Face.
+/ckpts/llm/
+/morse/oracles/clf_py36.pkl
+.cache/
+
+# Non-release research material
+/docs/
+/notebook/
+/results/
+
+# Experiment artifacts
+outputs/
+wandb/
+*.log
+*.ckpt
+last.pt
+
+# Notebook/editor
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example

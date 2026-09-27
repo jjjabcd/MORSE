@@ -1,0 +1,46 @@
+{
+  "task": "bpq",
+  "common": {
+    "checkpoints": "ckpts/editor",
+    "encoder_model": "Qwen/Qwen2.5-7B-Instruct",
+    "llm_cache_dir": "ckpts/llm",
+    "max_length": 256,
+    "max_timesteps": 10,
+    "K": 20,
+    "editor_num_beams": 16,
+    "min_similarity": 0.4,
+    "traj_strategy": "none",
+    "router_device": "cuda:0",
+    "qed_editor": "cuda:0",
+    "drd2_editor": "cuda:0",
+    "plogp_editor": "cuda:0",
+    "bbbp_editor": "cuda:0",
+    "bbbp_device": "0"
+  },
+  "train": {
+    "data_dir": "data/TRAIN_multi_prop",
+    "algorithm": "ppo",
+    "total_episodes": 15000,
+    "batch_episodes": 32,
+    "gamma": 0.95,
+    "lr": 0.0003,
+    "grad_clip": 1.0,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "dropout": 0.1,
+    "policy_arch": "no_numeric",
+    "ppo_epochs": 4,
+    "clip_eps": 0.2,
+    "ppo_buffer_size": 3,
+    "display_every": 5,
+    "ckpt_every": 10,
+    "seed": 0,
+    "save_trajectories": false,
+    "wandb": false
+  },
+  "evaluate": {
+    "batch_size": 16,
+    "sample": true,
+    "temperature": 1.0
+  }
+}

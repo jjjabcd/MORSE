@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morse-molopt"
+version = "0.1.0"
+description = "Agentic multi-objective molecular optimization with dynamically routed property-specific editors"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { file = "LICENSE" }
+keywords = ["molecular-optimization", "drug-design", "reinforcement-learning", "cheminformatics"]
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "tqdm>=4.66",
+    "networkx>=3.0",
+    "rdkit>=2023.9",
+    "scikit-learn>=1.0",
+    "transformers>=4.46,<5",
+    "accelerate>=0.30",
+    "admet-ai @ git+https://github.com/mathcom/admet_ai.git",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.16"]
+
+[project.scripts]
+morse-editor-optimize = "morse.editor.inference:_cli"
+morse-router-evaluate = "morse.router.evaluate:main"
+morse-router-train = "morse.router.train_none:main"
+
+[project.urls]
+Repository = "https://github.com/jjjabcd/MORSE"
+
+[tool.setuptools.packages.find]
+include = ["morse*"]
+
+[tool.setuptools.package-data]
+"morse.oracles" = ["fpscores.pkl.gz", "bbbp_service.py", "bbbp-requirements.txt"]
